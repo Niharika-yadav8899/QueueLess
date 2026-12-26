@@ -332,10 +332,11 @@ function App() {
   const submitBooking = async (event) => {
     event.preventDefault()
     if (!token || !selectedDoctor) return
+    const bookingForm = event.currentTarget
     setBookingLoading(true)
     setBookingError('')
     setBookingSuccess('')
-    const form = new FormData(event.currentTarget)
+    const form = new FormData(bookingForm)
     try {
       const selectedDate = String(form.get('appointmentDate'))
       const selectedTime = String(form.get('appointmentTime'))
@@ -348,7 +349,7 @@ function App() {
       })
       setBookingSuccess(`Appointment booked. Your token number is ${result.appointment.queueNumber}.`)
       setNotice(`Appointment booked with ${selectedDoctor.name}.`)
-      event.currentTarget.reset()
+      bookingForm.reset()
       await loadAppointments(token)
     } catch (error) {
       setBookingError(error.message)
