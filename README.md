@@ -1,52 +1,109 @@
-# QueueLess
+﻿# QueueLess – Smart Hospital Appointment & Queue Management System
 
-QueueLess is a MERN-stack project for smart queue and appointment management. This starter contains a Vite + React JavaScript frontend and a small Express API. Database, authentication, and appointment functionality are intentionally not included yet.
+QueueLess is a MERN-stack application for hospital appointment booking and queue management.
 
-## Project structure
+## Features
+- Patient registration and login
+- Password hashing and JWT authentication
+- Doctor search and listing
+- Appointment booking and queue tokens
+- Patient appointment history and cancellation
+- Separate staff login and dashboard
+- Staff queue monitoring and appointment status updates
+- Input validation and error handling
 
-```text
-QueueLess/
-├── client/       # React + Vite frontend
-└── server/       # Express API
-```
+## Technology Stack
+- Frontend: React, Vite, JavaScript, CSS
+- Backend: Node.js, Express.js
+- Database: MongoDB, Mongoose
+- Authentication: bcryptjs, JWT
+- Tools: Git, GitHub, CodeZero
 
-## Requirements
+## Setup
 
-- Node.js and npm
+Clone the repository:
 
-## Install dependencies
+    git clone https://github.com/Niharika-yadav8899/QueueLess.git
+    cd QueueLess
 
-```bash
-cd client
-npm install
-cd ../server
-npm install
-```
+Install dependencies:
 
-## Start the apps
+    cd client
+    npm install
+    cd ../server
+    npm install
 
-In one terminal:
+## Environment Variables
 
-```bash
-cd server
-npm run dev
-```
+Create `server/.env` using `server/.env.example`.
 
-The API listens on `http://localhost:5000` by default.
+Configure `PORT`, `MONGODB_URI`, `CLIENT_ORIGIN`, `JWT_SECRET`, `STAFF_EMAIL`, and `STAFF_PASSWORD_HASH`.
 
-In a second terminal:
+Keep your actual `.env` private. Do not upload credentials to GitHub.
 
-```bash
-cd client
-npm run dev
-```
+## Database Setup
 
-Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
+From the server folder:
 
-## Verify the setup
+    node scripts/seed-doctors.js
+    node scripts/setup-staff.js
 
-- Visit the frontend URL and confirm the QueueLess starter page loads.
-- Open `http://localhost:5000/api/health` and confirm it returns JSON with `status: "ok"`.
-- Run `npm run build` from `client` to check the production build.
+## Run the Application
 
-The API port can be changed by setting the `PORT` environment variable.
+Backend terminal:
+
+    cd server
+    npm run dev
+
+Frontend terminal:
+
+    cd client
+    npm run dev
+
+Frontend: http://localhost:5173
+
+Backend: http://localhost:5000
+
+On Windows PowerShell, use `npm.cmd` instead of `npm` if script execution is blocked.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/health | API health check |
+| GET | /api/doctors | List doctors |
+| POST | /api/auth/register | Patient registration |
+| POST | /api/auth/login | Patient login |
+| POST | /api/appointments | Book appointment |
+| GET | /api/appointments/my | Patient appointment history |
+| PATCH | /api/appointments/:id/cancel | Cancel appointment |
+| POST | /api/staff/login | Staff login |
+| GET | /api/appointments/queue | View staff queue |
+| PATCH | /api/appointments/:id/status | Update appointment status |
+
+Protected endpoints require the appropriate authentication token.
+
+## Verification
+
+Development checks performed:
+- API health endpoint tested.
+- Doctor listing tested.
+- Patient registration and login tested.
+- Appointment booking and cancellation tested.
+- Staff login and dashboard tested.
+- Frontend production build passed.
+- Syntax checks passed for all 22 backend JavaScript files.
+
+## AI-Assisted Development – CodeZero
+
+CodeZero was used during development for:
+1. Assisting with inspection and implementation of patient authentication; registration and login were independently tested.
+2. Assisting with the responsive authentication interface; screens were checked in the browser.
+3. Assisting with build and syntax verification; the Windows npm command issue was addressed using `npm.cmd`, and the frontend build and backend syntax checks were independently verified.
+
+AI-assisted changes were reviewed and tested during development.
+
+## Author
+
+Niharika Mambari  
+BCA Student
