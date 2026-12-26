@@ -103,6 +103,21 @@ CodeZero was used during development for:
 
 AI-assisted changes were reviewed and tested during development.
 
+
+## Screenshots
+
+### 1. Homepage
+![QueueLess Homepage](screenshots/01-homepage.png)
+
+### 2. Patient Login
+![Patient Login](screenshots/02-patient-login.png)
+
+### 3. Appointment Confirmation
+![Appointment Confirmation](screenshots/03-appointment-confirmation.png)
+
+### 4. Staff Dashboard
+![Staff Dashboard](screenshots/04-staff-dashboard.png)
+
 ## Author
 
 Niharika Mambari  
